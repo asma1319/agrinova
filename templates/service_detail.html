@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Agrinova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2ECC71;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --glass-light: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        h1, h2, .logo {
+            font-family: 'Algerian', serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.8;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 32px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .back-btn {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .content-container {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 50px;
+            background: var(--glass-light);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .content-container h1 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 3rem;
+            text-align: center;
+        }
+
+        .content-container p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            text-align: justify;
+        }
+
+        .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            font-size: 1.2rem;
+        }
+        
+        .content-container li {
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo">Agrinova</a>
+        <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </nav>
+
+    <div class="content-container">
+        <h1>{{ title }}</h1>
+        {% for paragraph in content %}
+            <p>{{ paragraph }}</p>
+        {% endfor %}
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="/#contact" style="display: inline-block; padding: 15px 30px; background: var(--primary); color: var(--dark); text-decoration: none; border-radius: 10px; font-weight: bold; transition: transform 0.3s;">Contact Us for This Service</a>
+        </div>
+    </div>
+
+</body>
+</html>

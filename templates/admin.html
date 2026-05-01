@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Agrinova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2ECC71;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --glass-light: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--dark); color: var(--light); }
+        h1, h2, .logo { font-family: 'Algerian', serif; }
+
+        nav {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-size: 32px; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: var(--light); text-decoration: none; font-weight: 600; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+        .welcome { text-align: center; margin-bottom: 40px; color: var(--primary); font-size: 2.5rem; }
+
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab {
+            padding: 10px 20px; background: var(--glass-light); border: 1px solid var(--glass-border);
+            border-radius: 10px; cursor: pointer; font-weight: bold; color: var(--light);
+        }
+        .tab.active { background: var(--primary); color: var(--dark); border-color: var(--primary); }
+
+        .panel { display: none; background: var(--glass-light); border: 1px solid var(--glass-border); border-radius: 20px; padding: 30px; }
+        .panel.active { display: block; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--glass-border); }
+        th { color: var(--primary); background: rgba(0,0,0,0.2); }
+        tr:hover { background: rgba(255,255,255,0.05); }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo">Agrinova Admin</a>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/">Home</a>
+            <a href="/logout" style="color: #e74c3c;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="welcome">Admin Control Panel</h1>
+
+        <div class="tabs">
+            <div class="tab active" id="bookingTab" onclick="switchTab('bookings')">Service Bookings</div>
+            <div class="tab" onclick="switchTab('contacts')">Contact Messages</div>
+            <div class="tab" onclick="switchTab('users')">Registered Users</div>
+        </div>
+
+        <div id="bookingsPanel" class="panel active">
+            <h2>Recent Bookings</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Notes</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsTable"><tr><td colspan="6">Loading...</td></tr></tbody>
+            </table>
+        </div>
+
+        <div id="contactsPanel" class="panel">
+            <h2>Contact Messages</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody id="contactsTable"><tr><td colspan="3">Loading...</td></tr></tbody>
+            </table>
+        </div>
+
+        <div id="usersPanel" class="panel">
+            <h2>Registered Users</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTable"><tr><td colspan="2">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Panel').classList.add('active');
+        }
+
+        async function loadData() {
+            try {
+                const res = await fetch('/api/admin/data');
+                const data = await res.json();
+                
+                if(data.success) {
+                    // Load Bookings
+                    const bookingsHtml = data.bookings.map(b => `
+                        <tr>
+                            <td>${b.user_name}</td>
+                            <td>${b.user_email}</td>
+                            <td>${b.service}</td>
+                            <td>${b.date}</td>
+                            <td>${b.notes || '-'}</td>
+                            <td>
+                                ${b.status === 'Pending' ? 
+                                    `<span style="color: #f1c40f;">Pending <span style="background:red;color:white;padding:2px 6px;border-radius:10px;font-size:0.75rem;margin-left:5px;">NEW</span></span>
+                                     <div style="margin-top: 5px; display:flex; gap:5px;">
+                                        <button onclick="updateBookingStatus('${b._id}', 'Accepted')" style="background:var(--primary); color:var(--dark); border:none; padding:5px 10px; border-radius:5px; cursor:pointer; font-weight:bold; font-size:0.8rem;">Accept</button>
+                                        <button onclick="updateBookingStatus('${b._id}', 'Rejected')" style="background:#e74c3c; color:var(--light); border:none; padding:5px 10px; border-radius:5px; cursor:pointer; font-weight:bold; font-size:0.8rem;">Reject</button>
+                                     </div>` 
+                                    : `<span style="color: ${b.status === 'Accepted' ? 'var(--primary)' : '#e74c3c'};">${b.status}</span>`
+                                }
+                            </td>
+                        </tr>
+                    `).join('') || '<tr><td colspan="6">No bookings found.</td></tr>';
+                    document.getElementById('bookingsTable').innerHTML = bookingsHtml;
+                    
+                    const pendingCount = data.bookings.filter(b => b.status === 'Pending').length;
+                    if (pendingCount > 0) {
+                        document.getElementById('bookingTab').innerHTML = `Service Bookings <span style="background:red;color:white;padding:2px 8px;border-radius:10px;font-size:0.8rem;margin-left:5px;">${pendingCount}</span>`;
+                    }
+
+                    // Load Contacts
+                    const contactsHtml = data.contacts.map(c => `
+                        <tr>
+                            <td>${c.name}</td>
+                            <td>${c.email || '-'}</td>
+                            <td>${c.message}</td>
+                        </tr>
+                    `).join('') || '<tr><td colspan="3">No messages found.</td></tr>';
+                    document.getElementById('contactsTable').innerHTML = contactsHtml;
+
+                    // Load Users
+                    const usersHtml = data.users.map(u => `
+                        <tr>
+                            <td>${u.name}</td>
+                            <td>${u.email}</td>
+                        </tr>
+                    `).join('') || '<tr><td colspan="2">No users found.</td></tr>';
+                    document.getElementById('usersTable').innerHTML = usersHtml;
+                }
+            } catch(e) {
+                console.error("Failed to load data", e);
+            }
+        }
+
+        async function updateBookingStatus(id, status) {
+            if(!confirm(`Are you sure you want to mark this booking as ${status}?`)) return;
+            
+            try {
+                const res = await fetch('/api/admin/update_booking', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, status })
+                });
+                const data = await res.json();
+                if(data.success) {
+                    alert(`Booking successfully ${status}! An email notification has been sent to the user.`);
+                    loadData(); 
+                } else {
+                    alert("Error: " + data.message);
+                }
+            } catch (err) {
+                alert("Server error during update.");
+            }
+        }
+
+        // Load data on page load
+        loadData();
+    </script>
+</body>
+</html>

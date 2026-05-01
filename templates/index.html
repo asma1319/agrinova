@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2ECC71">
+    <link rel="manifest" href="/static/manifest.json">
+    <title>Agrinova - Smart Offline Village</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2ECC71;
+            --secondary: #1E8449;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --glass: rgba(15, 23, 42, 0.7);
+            --glass-light: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Set Algerian font for titles */
+        h1,
+        h2,
+        .logo {
+            font-family: 'Algerian', serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--light);
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-filled {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-filled:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* Home Section */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('/static/images/bg.png') center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .home-content h1 {
+            font-size: 5.5rem;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, var(--primary), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .home-content p {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 1.5s ease 0.5s both;
+        }
+
+        /* About Section */
+        #about {
+            padding: 100px 5%;
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            grid-template-rows: auto auto;
+            gap: 30px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-center {
+            grid-column: 2 / 3;
+            grid-row: 1 / 3;
+            position: relative;
+            z-index: 2;
+        }
+
+        .clickable-img {
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .about-center img {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary);
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.4);
+            animation: pulse 3s infinite alternate;
+        }
+
+        .about-center img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(46, 204, 113, 0.8);
+        }
+
+        .about-text {
+            background: var(--glass-light);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .about-text:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .about-text h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .about-top-left {
+            grid-column: 1 / 2;
+            grid-row: 1 / 2;
+        }
+
+        .about-bottom-left {
+            grid-column: 1 / 2;
+            grid-row: 2 / 3;
+        }
+
+        .about-top-right {
+            grid-column: 3 / 4;
+            grid-row: 1 / 2;
+        }
+
+        .about-bottom-right {
+            grid-column: 3 / 4;
+            grid-row: 2 / 3;
+        }
+
+        /* Services Section */
+        #services {
+            padding: 100px 5%;
+            background: linear-gradient(var(--dark), #111827);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .service-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 30px 20px;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            pointer-events: none;
+        }
+
+        .service-card:hover .service-info {
+            transform: translateY(0);
+        }
+
+        .service-info h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 100px 5%;
+            background: url('/static/images/bg.png') center/cover fixed;
+            position: relative;
+        }
+
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        .contact-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: var(--glass-light);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--primary);
+        }
+
+        .info-item i {
+            font-size: 30px;
+            color: var(--primary);
+            margin-right: 20px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .map-container {
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        /* --- Modals CSS --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            margin: auto;
+            padding: 40px;
+            border: 1px solid var(--primary);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.2);
+            position: relative;
+            animation: zoomIn 0.3s;
+        }
+
+        .modal-content.image-modal-content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .modal-content.image-modal-content img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .close {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: var(--primary);
+        }
+
+        .modal h2 {
+            margin-bottom: 25px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        /* --- Chatbot CSS --- */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: var(--dark);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 450px;
+            background: var(--dark);
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeInUp 0.3s;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: var(--dark);
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header i.fa-times {
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+        }
+
+        .bot-msg {
+            background: rgba(46, 204, 113, 0.2);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .user-msg {
+            background: var(--glass-light);
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            background: var(--glass);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: var(--primary);
+            border: none;
+            color: var(--dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* --- SOS Button CSS --- */
+        .sos-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #e74c3c;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.5);
+            z-index: 1000;
+            animation: pulse-red 2s infinite;
+            transition: transform 0.3s;
+        }
+
+        .sos-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-red {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+
+            70% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 15px rgba(231, 76, 60, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+
+        .emergency-content {
+            text-align: left;
+        }
+
+        .emergency-content h3 {
+            color: #e74c3c;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .emergency-content p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+
+        @media (max-width: 992px) {
+            .nav-right {
+                display: none;
+            }
+
+            /* Simplified for mobile */
+            .about-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .about-center {
+                grid-column: 1;
+                grid-row: 1;
+                margin: 0 auto;
+            }
+
+            .about-top-left {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .about-top-right {
+                grid-column: 1;
+                grid-row: 3;
+            }
+
+            .about-bottom-left {
+                grid-column: 1;
+                grid-row: 4;
+            }
+
+            .about-bottom-right {
+                grid-column: 1;
+                grid-row: 5;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Agrinova</div>
+        <div class="nav-right">
+            <ul>
+                <li><a href="#home" data-translate="home">Home</a></li>
+                <li><a href="#about" data-translate="about">About</a></li>
+                <li><a href="#services" data-translate="services">Services</a></li>
+                <li><a href="#emergency" data-translate="emergency">Emergency</a></li>
+                <li><a href="#contact" data-translate="contact">Contact</a></li>
+                <li>
+                    <select id="langToggle" onchange="switchLanguage()"
+                        style="background:transparent; color:var(--light); border:none; outline:none; font-weight:bold; cursor:pointer;">
+                        <option value="en" style="color:#000;">EN</option>
+                        <option value="te" style="color:#000;">TE</option>
+                    </select>
+                </li>
+            </ul>
+            <div class="auth-buttons" id="authSection">
+                {% if user %}
+                <span style="font-weight:bold; color:var(--primary); align-self:center;">Welcome, {{ user.name }}</span>
+                <button class="btn" onclick="window.location.href='/dashboard'">Dashboard</button>
+                <button class="btn btn-filled" onclick="window.location.href='/logout'">Logout</button>
+                {% else %}
+                <button class="btn" onclick="openModal('loginModal')">Login</button>
+                <button class="btn btn-filled" onclick="openModal('signupModal')">Sign Up</button>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="home-content">
+            <h1 data-translate="hero_title">Smart Offline Village</h1>
+            <p data-translate="hero_subtitle">Empowering rural communities with advanced technology</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title" data-translate="about_title">About Agrinova</h2>
+        <div class="about-grid">
+            <div class="about-text about-top-left">
+                <h3>Our Legacy</h3>
+                <p>With over 26+ years of experience in agricultural and rural development, Agrinova stands as a beacon
+                    of innovation and reliability.</p>
+            </div>
+
+            <div class="about-text about-top-right">
+                <h3>Field Services</h3>
+                <p>We provide comprehensive field services right at your doorstep. From soil testing to drone
+                    monitoring, our experts are always ready.</p>
+            </div>
+
+            <div class="about-center clickable-img" onclick="window.location.href='/service/about'">
+                <img src="/static/images/about.png" alt="Smart Agriculture">
+            </div>
+
+            <div class="about-text about-bottom-left">
+                <h3>Smart Technology</h3>
+                <p>Integrating AI, IoT sensors, and data analytics to optimize crop yields and manage resources
+                    efficiently without needing constant internet.</p>
+            </div>
+
+            <div class="about-text about-bottom-right">
+                <h3>Community First</h3>
+                <p>Our mission is to uplift the village economy by providing accessible, offline-first smart solutions
+                    tailored for local needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title" style="text-align: center;" data-translate="services_title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card clickable-img" onclick="window.location.href='/service/crop'">
+                <img src="/static/images/service1.png" alt="Crop Management">
+                <div class="service-info">
+                    <h3>Smart Crop Management</h3>
+                    <p>Click to view details</p>
+                </div>
+            </div>
+            <div class="service-card clickable-img" onclick="window.location.href='/service/machinery'">
+                <img src="/static/images/service2.png" alt="Equipment Repair">
+                <div class="service-info">
+                    <h3>Advanced Machinery</h3>
+                    <p>Click to view details</p>
+                </div>
+            </div>
+            <div class="service-card clickable-img" onclick="window.location.href='/service/irrigation'">
+                <img src="/static/images/service3.png" alt="Water Management">
+                <div class="service-info">
+                    <h3>Smart Irrigation</h3>
+                    <p>Click to view details</p>
+                </div>
+            </div>
+            <div class="service-card clickable-img" onclick="window.location.href='/service/market'">
+                <img src="/static/images/service4.png" alt="Market Assistance">
+                <div class="service-info">
+                    <h3>Market Assistance</h3>
+                    <p>Click to view details</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Problem Solving Section -->
+    <section id="emergency" style="padding: 100px 5%; background: var(--dark);">
+        <h2 class="section-title" style="text-align: center; color: #e74c3c;">Emergency & Problem Solving</h2>
+        <div class="services-grid">
+            <div class="service-card clickable-img"
+                style="border: 2px solid #e74c3c; box-shadow: 0 0 15px rgba(231, 76, 60, 0.2);"
+                onclick="window.location.href='/service/medical'">
+                <img src="/static/images/medical_emergency.png" alt="Medical Emergency Support">
+                <div class="service-info">
+                    <h3 style="color: #e74c3c;">Medical Emergency</h3>
+                    <p>Click to view details</p>
+                </div>
+            </div>
+            <div class="service-card clickable-img"
+                style="border: 2px solid #f39c12; box-shadow: 0 0 15px rgba(243, 156, 18, 0.2);"
+                onclick="window.location.href='/service/pest'">
+                <img src="/static/images/pest_outbreak.png" alt="Pest Outbreak">
+                <div class="service-info">
+                    <h3 style="color: #f39c12;">Pest & Disease Outbreak</h3>
+                    <p>Click to view details</p>
+                </div>
+            </div>
+            <div class="service-card clickable-img"
+                style="border: 2px solid #3498db; box-shadow: 0 0 15px rgba(52, 152, 219, 0.2);"
+                onclick="window.location.href='/service/weather'">
+                <img src="/static/images/weather_alert.png" alt="Weather Alert">
+                <div class="service-info">
+                    <h3 style="color: #3498db;">Extreme Weather Action</h3>
+                    <p>Click to view details</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title" style="text-align: center;" data-translate="contact_title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>9392055526</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Visit Us</h4>
+                        <p>Reliance Mall Opposite, Street No. 29695, Proddutur</p>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30906.960682142277!2d78.53034981146743!3d14.74706509503923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb4756b19ebc517%3A0x6b4f71a0701b2a95!2sProddatur%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1714567890123!5m2!1sen!2sin"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3
+                    style="color: var(--primary); margin-bottom: 20px; font-size: 1.8rem; font-family: 'Algerian', serif;">
+                    Send a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="contactName" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="contactEmail" placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="contactMessage" rows="5" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="contactBtn">Send Message</button>
+                    <p id="contactStatus" style="margin-top: 15px; text-align: center;"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to Agrinova</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+                <p id="loginStatus" style="margin-top: 10px; color: red; text-align: center;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Create Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+                <p id="signupStatus" style="margin-top: 10px; color: red; text-align: center;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Emergency SOS Modal -->
+    <div id="sosModal" class="modal">
+        <div class="modal-content"
+            style="max-width: 500px; border-color: #e74c3c; box-shadow: 0 0 30px rgba(231, 76, 60, 0.2);">
+            <span class="close" onclick="closeModal('sosModal')">&times;</span>
+            <h2 style="color: #e74c3c;">🚨 Emergency Instructions 🚨</h2>
+
+            <div class="emergency-content" style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                <h3>Snake Bite</h3>
+                <p>Keep calm and completely still. Do NOT apply a tourniquet. Do NOT attempt to suck the venom out. Seek
+                    immediate medical help.</p>
+
+                <h3>Chemical/Pesticide Exposure</h3>
+                <p>Remove contaminated clothing immediately. Rinse the affected skin/eyes with copious amounts of clean
+                    water for at least 15 minutes.</p>
+
+                <h3>Heatstroke</h3>
+                <p>Move the person to a cool, shaded area. Apply cool, wet cloths to the skin. Do NOT give them fluids
+                    to drink if they are unconscious.</p>
+
+                <h3>Machinery Accident</h3>
+                <p>Turn off the equipment immediately if safe to do so. Do not attempt to move the injured person unless
+                    they are in immediate, life-threatening danger.</p>
+            </div>
+
+            <hr style="border: 1px solid var(--glass-border); margin: 20px 0;">
+
+            <h3 style="text-align: center; color: white; margin-bottom: 15px; font-size:1.2rem;">Require Immediate
+                Assistance?</h3>
+            <div class="form-group" style="margin-top: 15px;">
+                <textarea id="sosMessage" rows="3"
+                    placeholder="Briefly describe the emergency... (Optional)"></textarea>
+            </div>
+            <button class="submit-btn" style="background: #e74c3c; color: white;" onclick="sendSOS()">Send Emergency
+                Alert</button>
+            <p id="sosStatus" style="margin-top: 10px; text-align: center; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <!-- SOS Button -->
+    <div class="sos-btn" onclick="openModal('sosModal')">
+        SOS
+    </div>
+
+    <!-- Image Details Modal Removed -->
+    <div class="chatbot-btn" onclick="toggleChat()">
+        <i class="fa-solid fa-comments"></i>
+    </div>
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chat-header">
+            <span>Agrinova Assistant</span>
+            <i class="fa-solid fa-times" onclick="toggleChat()"></i>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-msg">Hello! I am the Agrinova offline assistant. How can I help you today?</div>
+        </div>
+        <div class="chat-input">
+            <button id="micBtn" onclick="toggleRecording()"
+                style="background: var(--dark); color: var(--primary); border: 1px solid var(--primary); margin-right: 5px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i
+                    class="fa-solid fa-microphone"></i></button>
+            <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleChatKeyPress(event)">
+            <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        function openModal(modalId) { document.getElementById(modalId).style.display = 'flex'; }
+        function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+
+        window.onclick = function (event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Image Click Logic Removed
+
+        // Chatbot Logic
+        function toggleChat() {
+            const chat = document.getElementById('chatbotWindow');
+            chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleChatKeyPress(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        // Voice Recording Logic
+        let recognition;
+        let isRecording = false;
+
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            recognition.onresult = function (event) {
+                const text = event.results[0][0].transcript;
+                document.getElementById('chatInput').value = text;
+                sendMessage();
+            };
+
+            recognition.onerror = function (event) {
+                console.error("Speech recognition error", event.error);
+                stopRecording();
+            };
+
+            recognition.onend = function () {
+                stopRecording();
+            };
+        }
+
+        function toggleRecording() {
+            if (!recognition) {
+                alert("Speech recognition is not supported in your browser.");
+                return;
+            }
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        function startRecording() {
+            const lang = document.getElementById('langToggle').value;
+            recognition.lang = lang === 'te' ? 'te-IN' : 'en-US';
+            recognition.start();
+            isRecording = true;
+            document.getElementById('micBtn').style.background = '#e74c3c';
+            document.getElementById('micBtn').style.color = 'white';
+        }
+
+        function stopRecording() {
+            recognition.stop();
+            isRecording = false;
+            document.getElementById('micBtn').style.background = 'var(--dark)';
+            document.getElementById('micBtn').style.color = 'var(--primary)';
+        }
+
+        // Service Worker Registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/service-worker.js')
+                    .then(registration => { console.log('SW registered:', registration); })
+                    .catch(err => { console.log('SW registration failed:', err); });
+            });
+        }
+
+        // Language Translation Logic
+        const translations = {
+            'en': {
+                'home': 'Home', 'about': 'About', 'services': 'Services', 'contact': 'Contact',
+                'hero_title': 'Smart Offline Village',
+                'hero_subtitle': 'Empowering rural communities with advanced technology',
+                'about_title': 'About Agrinova',
+                'services_title': 'Our Services',
+                'contact_title': 'Get In Touch'
+            },
+            'te': {
+                'home': 'హోమ్', 'about': 'గురించి', 'services': 'సేవలు', 'contact': 'సంప్రదించండి',
+                'hero_title': 'స్మార్ట్ ఆఫ్‌లైన్ విలేజ్',
+                'hero_subtitle': 'అధునాతన సాంకేతికతతో గ్రామీణ వర్గాలను సాధికారపరచడం',
+                'about_title': 'అగ్రినివా గురించి',
+                'services_title': 'మా సేవలు',
+                'contact_title': 'మమ్మల్ని సంప్రదించండి'
+            }
+        };
+
+        function switchLanguage() {
+            const lang = document.getElementById('langToggle').value;
+            localStorage.setItem('agrinova_lang', lang);
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('agrinova_lang');
+            if (savedLang) {
+                document.getElementById('langToggle').value = savedLang;
+                switchLanguage();
+            }
+        });
+
+        async function sendMessage() {
+            const inputField = document.getElementById('chatInput');
+            const msg = inputField.value.trim();
+            if (!msg) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+
+            // Add user message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user-msg';
+            userDiv.textContent = msg;
+            chatMessages.appendChild(userDiv);
+            inputField.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                });
+                const data = await response.json();
+
+                // Add bot message
+                const botDiv = document.createElement('div');
+                botDiv.className = 'message bot-msg';
+                botDiv.textContent = data.reply;
+                chatMessages.appendChild(botDiv);
+            } catch (error) {
+                const botDiv = document.createElement('div');
+                botDiv.className = 'message bot-msg';
+                botDiv.textContent = "Offline or Server Error.";
+                chatMessages.appendChild(botDiv);
+            }
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Forms Logic
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const status = document.getElementById('signupStatus');
+
+            try {
+                const res = await fetch('/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+                const data = await res.json();
+                status.style.color = data.success ? 'var(--primary)' : 'red';
+                status.textContent = data.message;
+                if (data.success) {
+                    setTimeout(() => { closeModal('signupModal'); status.textContent = ''; }, 2000);
+                }
+            } catch (err) { status.textContent = "Server error."; }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const status = document.getElementById('loginStatus');
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                status.style.color = data.success ? 'var(--primary)' : 'red';
+                status.textContent = data.message;
+                if (data.success) {
+                    window.location.reload(); // Reload to show dashboard button
+                }
+            } catch (err) { status.textContent = "Server error."; }
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            const btn = document.getElementById('contactBtn');
+            const status = document.getElementById('contactStatus');
+
+            btn.textContent = 'Sending...';
+            try {
+                const res = await fetch('/submit_contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, message })
+                });
+                const data = await res.json();
+                status.style.color = data.success ? 'var(--primary)' : 'red';
+                status.textContent = data.message;
+                if (data.success) e.target.reset();
+            } catch (err) {
+                status.style.color = 'red';
+                status.textContent = 'Server Error.';
+            } finally {
+                btn.textContent = 'Send Message';
+                setTimeout(() => status.textContent = '', 5000);
+            }
+        });
+
+        async function sendSOS() {
+            const message = document.getElementById('sosMessage').value;
+            const status = document.getElementById('sosStatus');
+            const btn = document.querySelector('#sosModal .submit-btn');
+
+            btn.textContent = 'Sending...';
+            try {
+                const res = await fetch('/api/emergency', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                const data = await res.json();
+
+                status.style.color = data.success ? 'var(--primary)' : 'red';
+                status.textContent = data.message;
+
+                if (data.success) {
+                    setTimeout(() => {
+                        closeModal('sosModal');
+                        status.textContent = '';
+                        document.getElementById('sosMessage').value = '';
+                    }, 3000);
+                }
+            } catch (err) {
+                status.style.color = 'red';
+                status.textContent = 'Server Error. Please call 108 directly.';
+            } finally {
+                btn.textContent = 'Send Emergency Alert';
+            }
+        }
+    </script>
+</body>
+
+</html>

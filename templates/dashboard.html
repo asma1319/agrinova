@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Agrinova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2ECC71;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --glass-light: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--dark); color: var(--light); }
+        h1, h2, .logo { font-family: 'Algerian', serif; }
+
+        nav {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-size: 32px; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: var(--light); text-decoration: none; font-weight: 600; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+        .welcome { text-align: center; margin-bottom: 40px; color: var(--primary); font-size: 2.5rem; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        
+        .card {
+            background: var(--glass-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .card h2 { color: var(--primary); margin-bottom: 20px; font-size: 1.8rem; }
+
+        /* Weather */
+        .weather-info { display: flex; align-items: center; justify-content: space-between; font-size: 1.2rem; }
+        .weather-info i { font-size: 4rem; color: #f1c40f; }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--glass-border); }
+        th { color: var(--primary); }
+
+        /* Form */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--primary); }
+        .form-group select, .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border);
+            border-radius: 10px; color: white; outline: none;
+        }
+        .btn {
+            background: var(--primary); color: var(--dark); border: none; padding: 12px 25px;
+            border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;
+        }
+        .btn:hover { background: #27ae60; }
+        
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo">Agrinova</a>
+        <div class="nav-links">
+            <select id="langToggle" onchange="switchLanguage()" style="background:transparent; color:var(--light); border:none; outline:none; font-weight:bold; cursor:pointer;">
+                <option value="en" style="color:#000;">EN</option>
+                <option value="te" style="color:#000;">TE</option>
+            </select>
+            <a href="/" data-translate="home">Home</a>
+            {% if user.is_admin %}
+                <a href="/admin" data-translate="admin">Admin Panel</a>
+            {% endif %}
+            <a href="/logout" style="color: #e74c3c;" data-translate="logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="welcome" data-translate="welcome_back">Welcome back, {{ user.name }}!</h1>
+
+        <div class="grid">
+            <!-- Weather Widget (Mock) -->
+            <div class="card">
+                <h2 data-translate="weather_title">Local Weather (Proddutur)</h2>
+                <div class="weather-info">
+                    <div>
+                        <p style="font-size: 2.5rem; font-weight: bold;">32°C</p>
+                        <p data-translate="sunny_clear">Sunny & Clear</p>
+                        <p style="color: #aaa; margin-top: 10px;" data-translate="humidity_wind">Humidity: 45% | Wind: 12 km/h</p>
+                        <p style="color: var(--primary); font-size: 0.9rem; margin-top: 5px;" data-translate="drone_condition">Good conditions for drone spraying today.</p>
+                    </div>
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+            </div>
+
+            <!-- Crop Price Tracker (Mock) -->
+            <div class="card">
+                <h2 data-translate="market_tracker">Market Price Tracker</h2>
+                <table>
+                    <tr>
+                        <th data-translate="crop">Crop</th>
+                        <th data-translate="price">Price (per Quintal)</th>
+                        <th data-translate="trend">Trend</th>
+                    </tr>
+                    <tr>
+                        <td>Rice (Paddy)</td>
+                        <td>₹2,183</td>
+                        <td style="color: var(--primary);"><i class="fa-solid fa-arrow-up"></i> +2%</td>
+                    </tr>
+                    <tr>
+                        <td>Cotton</td>
+                        <td>₹7,020</td>
+                        <td style="color: var(--primary);"><i class="fa-solid fa-arrow-up"></i> +5%</td>
+                    </tr>
+                    <tr>
+                        <td>Groundnut</td>
+                        <td>₹6,377</td>
+                        <td style="color: #e74c3c;"><i class="fa-solid fa-arrow-down"></i> -1%</td>
+                    </tr>
+                    <tr>
+                        <td>Maize</td>
+                        <td>₹2,090</td>
+                        <td style="color: #aaa;"><i class="fa-solid fa-minus"></i> 0%</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2 data-translate="book_service">Book a Service</h2>
+                <form id="bookingForm">
+                    <div class="grid">
+                        <div class="form-group">
+                            <label data-translate="select_service">Select Service</label>
+                            <select id="serviceType" required>
+                                <option value="" data-translate="choose_service">-- Choose a Service --</option>
+                                <option value="Smart Crop Management (Drone Spraying)">Smart Crop Management (Drone Spraying)</option>
+                                <option value="Advanced Machinery Repair">Advanced Machinery Repair</option>
+                                <option value="Smart Irrigation Setup">Smart Irrigation Setup</option>
+                                <option value="Market Consultation">Market Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-translate="pref_date">Preferred Date</label>
+                            <input type="date" id="serviceDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="add_notes">Additional Notes (Optional)</label>
+                        <textarea id="serviceNotes" rows="3" placeholder="Tell us more about your requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" id="bookBtn" data-translate="confirm_booking">Confirm Booking</button>
+                    <p id="bookingStatus" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            'en': {
+                'home': 'Home', 'admin': 'Admin Panel', 'logout': 'Logout',
+                'welcome_back': 'Welcome back, {{ user.name }}!',
+                'weather_title': 'Local Weather (Proddutur)',
+                'sunny_clear': 'Sunny & Clear',
+                'humidity_wind': 'Humidity: 45% | Wind: 12 km/h',
+                'drone_condition': 'Good conditions for drone spraying today.',
+                'market_tracker': 'Market Price Tracker',
+                'crop': 'Crop', 'price': 'Price (per Quintal)', 'trend': 'Trend',
+                'book_service': 'Book a Service',
+                'select_service': 'Select Service',
+                'choose_service': '-- Choose a Service --',
+                'pref_date': 'Preferred Date',
+                'add_notes': 'Additional Notes (Optional)',
+                'confirm_booking': 'Confirm Booking',
+                'booking_status_btn': 'Booking...'
+            },
+            'te': {
+                'home': 'హోమ్', 'admin': 'అడ్మిన్ ప్యానెల్', 'logout': 'లాగ్అవుట్',
+                'welcome_back': 'తిరిగి స్వాగతం, {{ user.name }}!',
+                'weather_title': 'స్థానిక వాతావరణం (ప్రొద్దుటూరు)',
+                'sunny_clear': 'ఎండ మరియు స్పష్టం',
+                'humidity_wind': 'తేమ: 45% | గాలి: 12 km/h',
+                'drone_condition': 'డ్రోన్ స్ప్రే చేయడానికి అనుకూలమైన పరిస్థితులు ఉన్నాయి.',
+                'market_tracker': 'మార్కెట్ ధర ట్రాకర్',
+                'crop': 'పంట', 'price': 'ధర (క్వింటాల్‌కు)', 'trend': 'ట్రెండ్',
+                'book_service': 'సేవను బుక్ చేయండి',
+                'select_service': 'సేవను ఎంచుకోండి',
+                'choose_service': '-- ఒక సేవను ఎంచుకోండి --',
+                'pref_date': 'ఇష్టపడే తేదీ',
+                'add_notes': 'అదనపు వివరాలు (ఐచ్ఛికం)',
+                'confirm_booking': 'బుకింగ్‌ను నిర్ధారించండి',
+                'booking_status_btn': 'బుకింగ్ అవుతోంది...'
+            }
+        };
+
+        function switchLanguage() {
+            const lang = document.getElementById('langToggle').value;
+            localStorage.setItem('agrinova_lang', lang);
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    // Update only text content except where innerHTML/child elements might be affected
+                    el.childNodes[0].nodeValue = translations[lang][key]; 
+                }
+            });
+            
+            // Special handling for placeholder
+            const notesEl = document.getElementById('serviceNotes');
+            if(notesEl) {
+                notesEl.placeholder = lang === 'te' ? 'మీ అవసరాల గురించి మాకు మరింత చెప్పండి...' : 'Tell us more about your requirements...';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('agrinova_lang');
+            if(savedLang) {
+                document.getElementById('langToggle').value = savedLang;
+                switchLanguage();
+            }
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const service = document.getElementById('serviceType').value;
+            const date = document.getElementById('serviceDate').value;
+            const notes = document.getElementById('serviceNotes').value;
+            const status = document.getElementById('bookingStatus');
+            const btn = document.getElementById('bookBtn');
+
+            const lang = document.getElementById('langToggle').value;
+            btn.textContent = translations[lang]['booking_status_btn'];
+            try {
+                const res = await fetch('/book_service', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ service, date, notes })
+                });
+                const data = await res.json();
+                status.style.color = data.success ? 'var(--primary)' : 'red';
+                status.textContent = data.message;
+                if(data.success) e.target.reset();
+            } catch (err) {
+                status.style.color = 'red';
+                status.textContent = 'Server Error.';
+            } finally {
+                btn.textContent = translations[lang]['confirm_booking'];
+                setTimeout(() => status.textContent = '', 5000);
+            }
+        });
+    </script>
+</body>
+</html>
